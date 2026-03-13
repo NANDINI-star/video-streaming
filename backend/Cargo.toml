@@ -1,0 +1,40 @@
+[package]
+name = "video-stream-backend"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "server"
+path = "src/main.rs"
+
+[dependencies]
+# Web framework built on Tokio + Tower. "multipart" feature enables file upload handling.
+axum = { version = "0.7", features = ["multipart"] }
+
+# Async runtime. "full" includes all features (io, net, fs, time, process, etc.)
+tokio = { version = "1", features = ["full"] }
+
+# Async database toolkit. "sqlite" + TLS runtime for SQLite support.
+sqlx = { version = "0.7", features = ["runtime-tokio-native-tls", "sqlite"] }
+
+# Serialization / deserialization — used for JSON API responses.
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Cryptographically random UUIDs for video IDs.
+uuid = { version = "1", features = ["v4"] }
+
+# Tower middleware: CORS headers, static file serving.
+tower-http = { version = "0.5", features = ["cors", "fs", "trace"] }
+
+# Streaming adapter: converts AsyncRead (file) into a Stream (HTTP body).
+tokio-util = { version = "0.7", features = ["io"] }
+
+# Ergonomic error handling — lets us use ? across different error types.
+anyhow = "1"
+
+# Structured logging facade.
+tracing = "0.1"
+
+# Logging subscriber: writes tracing events to stdout. "env-filter" enables RUST_LOG.
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
